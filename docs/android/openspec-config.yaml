@@ -1,0 +1,27 @@
+schema: spec-driven
+
+context: |
+  Proyecto: PelvicForce, app Android nativa de entrenamiento del suelo pélvico (Kegel).
+  100% offline, sin backend ni red. Idiomas: español (por defecto) e inglés.
+  Stack: Kotlin, Jetpack Compose, Material 3, MVVM + UDF (ViewModel + StateFlow),
+  Navigation Compose type-safe, Room (historial), DataStore (preferencias), Hilt,
+  Coroutines/Flow, Foreground Service para el timer. Tests: JUnit 5, Turbine, Compose UI Test.
+  Especificación funcional completa en docs/PRD.md; los requisitos tienen IDs (SE-3, ML-2…).
+  El desarrollador está aprendiendo Android: prioriza claridad, pasos pequeños y explicación.
+  Convenciones: commits en inglés, en imperativo y en minúsculas; lógica de negocio en domain/ (Kotlin puro).
+
+rules:
+  proposal:
+    - Citar los IDs de requisito del PRD que cubre el cambio
+    - Incluir una sección "Non-goals"
+    - Un cambio cubre un hito o una feature coherente, nunca la app entera
+  design:
+    - Explicar en lenguaje sencillo cada concepto Android nuevo que se introduzca
+    - Indicar en qué paquete (domain / data / service / ui) vive cada pieza
+  specs:
+    - Usar MUST / MUST NOT y escenarios WHEN/THEN verificables
+    - Mantener los valores exactos del PRD (duraciones, umbrales, textos)
+  tasks:
+    - Tareas de 1–2 horas como máximo, cada una termina en un estado compilable
+    - En domain/, escribir primero el test (TDD) y después la implementación
+    - Cada tarea indica cómo verificarla (comando o pasos en el emulador)
